@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>the film wall · little films for little minds</title>
+    <meta name="description" content="A small wall of films for a small person. A grown-up pins a YouTube playlist; the child taps a polaroid to watch. Nothing plays by itself." />
+
+    <!-- iPad: add to home screen -> runs full screen without Safari chrome. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="film wall" />
+    <meta name="theme-color" content="#ede2c8" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;500;700&family=Kalam:wght@300;400;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+  </head>
+  <body>
+    <div class="binding" aria-hidden="true"></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="wobble" x="-2%" y="-2%" width="104%" height="104%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" />
+          <feDisplacementMap in="SourceGraphic" scale="2.2" />
+        </filter>
+        <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 L3,5 Z" fill="#1a1814" />
+        </marker>
+      </defs>
+    </svg>
+
+    <!-- ═══ THE WALL: what the child sees ═══════════════════════ -->
+    <main id="wall" class="page">
+      <header class="wall-head">
+        <p class="kicker">little films for little minds</p>
+        <h1 class="title">the film wall</h1>
+        <p class="subtitle" id="wall-subtitle">tap a picture to watch it</p>
+      </header>
+
+      <div id="shelves"></div>
+
+      <!-- Empty state: nothing pinned yet. -->
+      <section id="empty" class="empty" hidden>
+        <figure class="polaroid tilt-left empty-card">
+          <div class="photo-placeholder"></div>
+          <figcaption>nothing pinned to the wall yet</figcaption>
+        </figure>
+        <div class="empty-note">
+          <span class="annot">a grown-up needs to pin a playlist first</span>
+          <svg class="arrow" viewBox="0 0 120 60" aria-hidden="true">
+            <path d="M8,8 C40,10 70,30 100,50" fill="none" stroke="#1a1814" stroke-width="1.6"
+                  stroke-linecap="round" marker-end="url(#arrowhead)" style="filter:url(#wobble)" />
+          </svg>
+        </div>
+      </section>
+
+      <footer class="wall-foot">
+        <button id="grownups" class="grownups" type="button" aria-label="for grown-ups: press and hold to open">
+          <span class="grownups-label">for grown-ups</span>
+          <span class="grownups-hint">press and hold</span>
+          <span class="hold-ring" aria-hidden="true"></span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- ═══ SETUP: what the grown-up sees ═══════════════════════ -->
+    <section id="setup" class="page" hidden>
+      <header class="wall-head">
+        <p class="kicker">for grown-ups</p>
+        <h1 class="title small">pin a playlist</h1>
+        <p class="subtitle">paste a link to a YouTube playlist. only those films will appear on the wall, and nothing plays by itself.</p>
+      </header>
+
+      <form id="pin-form" class="pin-form" autocomplete="off">
+        <input id="pin-url" type="url" inputmode="url" placeholder="https://www.youtube.com/playlist?list=…" aria-label="playlist link" required />
+        <button type="submit" id="pin-btn">
+          <svg class="cta-circle" viewBox="0 0 220 70" aria-hidden="true">
+            <ellipse cx="110" cy="35" rx="100" ry="28" fill="none" stroke="#c44a3a" stroke-width="2.5"
+                     stroke-linecap="round" transform="rotate(-2 110 35)" style="filter:url(#wobble)" />
+            <ellipse cx="110" cy="35" rx="102" ry="30" fill="none" stroke="#c44a3a" stroke-width="1.6"
+                     stroke-linecap="round" stroke-dasharray="1.5 6" transform="rotate(1 110 35)" opacity="0.7" />
+          </svg>
+          <span>pin it to the wall</span>
+        </button>
+      </form>
+      <p id="pin-status" class="status" role="status"></p>
+
+      <div id="pinned"></div>
+
+      <details class="help">
+        <summary>how it works, and how to put it on an iPad</summary>
+        <p>
+          The wall reads the playlist once, when you pin it, and keeps its own copy of the list.
+          The child sees only those films, as pictures. Tapping one plays it in a frame with no
+          YouTube buttons, no suggestions, no autoplay. When it ends, the wall comes back.
+        </p>
+        <p>
+          <strong>Offline copies.</strong> With the little server running (<code>python3 serve.py</code>)
+          and <code>yt-dlp</code> installed, "keep a copy" downloads the films into <code>films/</code>.
+          Copied films play from the Mac instead of YouTube: faster, no adverts, and they keep working
+          if the video is taken down.
+        </p>
+        <p>
+          <strong>iPad.</strong> Run <code>python3 serve.py --lan</code> on the Mac, open the address it
+          prints in Safari on the iPad, then Share → Add to Home Screen. It opens full screen like an app.
+          Turn on Guided Access (Settings → Accessibility) to lock the iPad to it.
+        </p>
+      </details>
+
+      <p class="back-row">
+        <a href="#" id="back-to-wall" class="handwritten back-link">← back to the wall</a>
+      </p>
+    </section>
+
+    <!-- ═══ THE THEATRE: one film, nothing else ═════════════════ -->
+    <div id="theatre" class="theatre" hidden>
+      <div class="theatre-frame">
+        <div class="screen">
+          <div id="yt-player"></div>
+          <video id="local-player" playsinline preload="auto"></video>
+          <!-- Transparent shield: swallows every tap so nothing inside the
+               YouTube frame can be pressed. A tap on it pauses / resumes. -->
+          <button id="shield" class="shield" type="button" aria-label="pause or resume"></button>
+          <div id="paused-note" class="paused-note" hidden>
+            <span class="annot">paused · tap to keep going</span>
+          </div>
+          <div id="loading-note" class="paused-note loading" hidden>
+            <span class="annot">just a moment…</span>
+          </div>
+        </div>
+        <figcaption id="theatre-caption" class="theatre-caption"></figcaption>
+        <div class="pencil-line" aria-hidden="true"><div id="progress" class="pencil-progress"></div></div>
+      </div>
+      <button id="theatre-close" class="theatre-close" type="button" aria-label="back to the wall">
+        <span>← back to the wall</span>
+      </button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
