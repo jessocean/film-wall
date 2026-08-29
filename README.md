@@ -54,12 +54,14 @@ films/                kept copies (ignored by git)
 
 ## Sharing it with another family (static hosting)
 
+The app is published from the public repo `jessocean/film-wall` at **https://openimmanence.org/film-wall/** (GitHub Pages; the account's custom domain applies to every project site). `./deploy.sh` pushes the current files there.
+
 Hosted as plain static files (GitHub Pages, Netlify, Cloudflare Pages) the app still works without `serve.py`: it lists the playlist through the YouTube iframe API, fetches titles through noembed, and saves the library in that browser's localStorage. Each device keeps its own wall. Offline copies need the server.
 
 To hand someone a wall with the films already on it, add the playlist id to the link:
 
 ```
-https://<host>/index.html?list=PLxxxxxxxx
+https://openimmanence.org/film-wall/?list=PLxxxxxxxx
 ```
 
 On arrival the playlist is pinned and the parameter is dropped from the address. They can then Add to Home Screen on the iPad and turn on Guided Access.
